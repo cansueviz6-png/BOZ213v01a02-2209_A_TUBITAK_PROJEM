@@ -1,84 +1,48 @@
-# BOZ213v01a02-2209_A_TUBITAK_PROJEM
-25040111 cansu eviz (Bilgisayar Donanımı Öğretiminde Sanal Gerçeklik ve Masaüstü Simülasyon Ortamlarının Akademik Başarı, Öğrenme Kalıcılığı ve Görev Performansı Açısından Karşılaştırılması )
+# DonanımLab — Python 3B Masaüstü Prototipi
 
-https://youtu.be/orNIr2RD5VY
+**Araştırma:** TÜBİTAK 2209-A · Bilgisayar donanımı öğretiminde sanal gerçeklik ve masaüstü simülasyon ortamlarının karşılaştırılması.
 
-# TÜBİTAK 2209-A Araştırma Projem
+Bu, gönderilen **DonanımLab V5 HTML örneğinden esinlenerek Python/Ursina ile ayrıca geliştirilmiş bir masaüstü araştırma prototipidir**. HTML dosyasının birebir dönüşümü değildir. Kasa ve parçalar şimdilik temsili 3B geometrilerdir; gerçekçi donanım modelleri, ayrıntılı fizik ve VR sürümü sonraki geliştirme aşamalarıdır.
 
-**Proje Adı:** Bilgisayar Donanımı Öğretiminde Sanal Gerçeklik ve Masaüstü Simülasyon Ortamlarının Akademik Başarı, Öğrenme Kalıcılığı ve Görev Performansı Açısından Karşılaştırılması
+## Çalıştırma — Windows
 
-**Proje Yürütücüsü:** Cansu Eviz
+1. Python 3.11 veya 3.12 (64-bit) kurun. Kurulumda **Add Python to PATH** seçili olsun.
+2. Zip dosyasını bir klasöre çıkartın.
+3. `BASLAT.bat` dosyasına çift tıklayın (ilk çalıştırmada `ursina` indirilecektir).
+4. Alternatif: terminalde `py -m pip install -r requirements.txt`, ardından `py main.py`.
 
-**Üniversite:** Ankara Üniversitesi
+## Uygulama içeriği
 
-**Bölüm:** Bilgisayar ve Öğretim Teknolojileri Eğitimi (BÖTE)
+- Öğrenciye **anonim kod** tanımlama (`O01` gibi).
+- **12 bilgisayar parçası** için parça tanıma oturumu.
+- **8 adımlı temel kasa montajı**; parçayı seçme, 3B kasadaki yuvasına tıklama.
+- Yanlış parça, yanlış sıra ve hatalı konumlandırmaya yönelik geri bildirim.
+- Hata, tekrar deneme, ipucu, işlem zamanı gibi olayların Python ile **JSONL biçiminde kaydı**.
+- Ön test, son test, dört hafta sonraki kalıcılık testinin **8 soruluk örnek gösterimi**.
+- `veri_ozeti.py` ile katılımcı bazlı CSV özet raporu.
 
-**Proje Süresi:** 12 Ay
+## Dosyalar
 
----
+- `main.py` — Python ile hazırlanmış Ursina 3B uygulaması.
+- `veri_ozeti.py` — JSONL olaylarından `veriler/katilimci_ozeti.csv` üretir.
+- `requirements.txt` — Ursina bağımlılığı.
+- `BASLAT.bat` — Windows tek tıkla çalıştırma.
 
-## 1. Projemde Python Kullanarak Neler Yapacağım?
+## Araştırma veri şeması
 
-Bu projede Python programlama dilini iki temel amaçla kullanmayı planlıyorum. İlk olarak bilgisayar donanımı öğretimine yönelik **üç boyutlu, etkileşimli bir masaüstü simülasyonu** geliştireceğim. Bu simülasyonda öğrenciler anakart, işlemci, RAM, depolama birimleri ve diğer bilgisayar bileşenlerini sanal ortamda inceleyebilecek, parçaların görevlerini öğrenebilecek ve bilgisayar kasasının montajını gerçekleştirebilecekler. Simülasyonu geliştirmek için Python'un üç boyutlu oyun geliştirme araçlarından Panda3D veya Ursina kullanmayı değerlendiriyorum. Öğrenciler fare ve klavye aracılığıyla parçaları seçebilecek, sürükleyebilecek ve uygun konumlara yerleştirebilecekler. Yanlış parça seçtiklerinde veya hatalı yerleştirme yaptıklarında sistem tarafından görsel geri bildirim verilecek. Ayrıca aynı öğrenme içeriğini içeren bir sanal gerçeklik uygulaması Unity kullanılarak geliştirilecek ve VR gözlüğüyle çalıştırılacak. Böylece Python ile hazırlanan masaüstü simülasyonu ve sanal gerçeklik ortamı, aynı öğrenme hedefleri doğrultusunda karşılaştırılabilecek.
+`veriler/olaylar.jsonl`: UTC zaman, katılımcı kodu, grup, oturum, adım, olay, hata türü, seçilen parça, hedef, süre, tekrar deneme vb.
 
-Python'u kullanacağım ikinci önemli alan ise **otomatik veri kayıt sistemi ve araştırma verilerinin analizi** olacak. Geliştireceğim sistem aracılığıyla öğrencilerin yanlış parça seçimleri, hatalı konumlandırmaları, işlem sırası hataları, tekrar deneme sayıları, görev tamamlama süreleri ve ilk işlemi gerçekleştirmeden önceki bekleme süreleri otomatik olarak kaydedilecek. Her iki öğrenme ortamından elde edilen bu veriler ortak bir kayıt yapısında saklanacak. Daha sonra Python'un Pandas, SciPy ve Statsmodels kütüphanelerinden yararlanarak verileri düzenleyecek ve istatistiksel analizlerini gerçekleştireceğim. Öğrencilerin ön test, son test ve dört hafta sonraki kalıcılık testi sonuçlarını da inceleyerek hangi ortamın akademik başarıya ve öğrenmenin kalıcılığına nasıl katkı sağladığını araştıracağım. Böylece Python'u yalnızca bir simülasyon geliştirmek için değil, öğrencilerin öğrenme süreçlerini ölçmek, hatalarını analiz etmek ve bilimsel sonuçlara ulaşmak için de kullanmış olacağım.
+`veriler/test_sonuclari.csv`: katılımcı kodu, grup, test türü, doğru sayısı, toplam, 100 puan üzerinden puan.
 
-## 2. Projemin Amacı Nedir?
+### Bilimsel kullanım için yapılması gerekenler
 
-Projemin temel amacı, bilgisayar donanımı öğretiminde **sanal gerçeklik ve masaüstü simülasyon ortamlarının** öğrencilerin akademik başarıları, öğrenme kalıcılıkları ve uygulamalı görev performansları üzerindeki etkilerini karşılaştırmaktır.
+- Bu prototip **yalnızca masaüstü (Python) sürümünü** içerir. Meta Quest 3 için **Unity VR sürümü henüz geliştirilmemiştir**; içerik, görev ve log formatı eşdeğer hale getirilmelidir.
+- 8 soruluk örnek test yerine **yaklaşık 30 maddelik**, uzman görüşü ve pilot çalışmayla incelenen gerçek ölçme aracı hazırlanmalıdır.
+- Gerçek araştırma için etik kurul izni, yazılı onam, anonim kodlama, güvenli veri saklama, erişilebilirlik ve uygun test zamanlaması gerekir.
+- Eğitim amaçlı montaj sırası basitleştirilmiştir. Gerçek PC montajına ilişkin bütün fiziksel ve elektriksel ayrıntıları simüle etmez.
+- Log kayıtları daha sonra Pandas, SciPy ve Statsmodels ile analiz edilebilir; bu örnek projedeki `veri_ozeti.py` sadece **tanımlayıcı CSV** üretir, istatistiksel anlamlılık testi yapmaz.
+- Bu sürümün Python sözdizimi denetlendi; grafik arayüzü hedef kullanıcının bilgisayarında ayrıca test edilmelidir.
 
-Bu araştırmayla öğrencilerin bilgisayar parçalarını hangi ortamda daha iyi öğrendiklerini, bilgilerini ne kadar süre hatırladıklarını ve bilgisayar montajı sırasında hangi hataları yaptıklarını belirlemeyi amaçlıyorum.
+## Hoca için kısa teknik açıklama
 
-## 3. Projemdeki Hedefim Nedir?
-
-Projemdeki hedefim, öğrencilerin bilgisayar donanımını uygulamalı olarak öğrenebilecekleri iki farklı dijital öğrenme ortamı geliştirmek ve bu ortamların etkilerini bilimsel verilerle karşılaştırmaktır.
-
-Bu doğrultuda 40 öğrenciyle çalışmayı planlıyorum. Öğrencilerin 20'si sanal gerçeklik ortamını, diğer 20'si ise masaüstü simülasyonunu kullanacak.
-
-Ön test, son test ve dört hafta sonra uygulanacak kalıcılık testiyle öğrencilerin başarıları değerlendirilecek. Ayrıca öğrencilerin uygulama sırasında yaptıkları hatalar ve görev tamamlama süreleri incelenecek.
-
-**Nihai hedefim**, hangi öğrenme ortamının hangi kazanımlar açısından daha etkili olduğunu belirleyerek eğitim teknolojileri alanına bilimsel katkı sağlamaktır.
-
-## 4. Neden Bu Projeyi Yapıyorum?
-
-Bilgisayar donanımı öğretiminde yalnızca teorik bilgi verilmesinin yeterli olmadığını düşünüyorum. Öğrencilerin bilgisayar parçalarını tanıması kadar bu parçaların birbiriyle nasıl bağlantı kurduğunu ve bilgisayar montajının nasıl gerçekleştirildiğini uygulamalı olarak öğrenmesi de önemlidir.
-
-Ancak her eğitim kurumunda yeterli bilgisayar donanımı ve laboratuvar imkânı bulunmayabilir. Ayrıca fiziksel parçalarla yapılan uygulamalarda donanımların zarar görme riski ve maliyet sorunları ortaya çıkabilir.
-
-Bu nedenle öğrencilerin güvenli, etkileşimli ve tekrar edilebilir dijital ortamlarda uygulama yapabilmelerini sağlayacak öğretim materyalleri geliştirmek istiyorum.
-
-Aynı zamanda sanal gerçeklik teknolojisinin masaüstü simülasyonuna göre gerçekten daha etkili olup olmadığını bilimsel olarak araştırmayı önemsiyorum.
-
-**Projemin özgün yönü**, öğrencilerin yalnızca sınav başarılarını değil, uygulama sırasındaki hata türlerini, görev sürelerini ve dört hafta sonraki öğrenme kalıcılıklarını birlikte değerlendirmesidir.
-
-## 5. Projemi Nasıl Yapacağım?
-
-Araştırmamı toplam 12 aylık bir çalışma takvimi doğrultusunda gerçekleştirmeyi planlıyorum.
-
-**Birinci aşama: Yazılım geliştirme**
-
-Python kullanarak VR ile uyumlu sanal gerçeklik uygulamasını, Python kullanarak da üç boyutlu masaüstü simülasyonunu geliştireceğim. Her iki uygulamada aynı öğretim içerikleri ve görev aşamaları bulunacak.
-
-**İkinci aşama: Eğitsel oyun tasarımı**
-
-Öğrenciler ilk oturumda bilgisayar donanım parçalarını tanıyacak ve görevlerini öğrenecekler. İkinci oturumda ise öğrendikleri parçaları kullanarak sanal bilgisayar kasası montajı yapacaklar.
-
-**Üçüncü aşama: Veri toplama**
-
-40 öğrenciyi 20'şer kişilik iki grupta değerlendireceğim. Uygulama öncesinde ön test, uygulama sonrasında son test ve dört hafta sonra kalıcılık testi gerçekleştireceğim. Araştırma öncesinde gerekli etik izinler ve katılımcı onayları alınacak.
-
-**Dördüncü aşama: Otomatik kayıt ve analiz**
-
-Python tabanlı kayıt sistemiyle öğrencilerin hata türlerini, tekrar deneme sayılarını ve görev sürelerini kaydedeceğim. Daha sonra test sonuçlarıyla birlikte bu verileri istatistiksel olarak inceleyeceğim.
-
-**Beşinci aşama: Sonuçların değerlendirilmesi**
-
-Elde edilen veriler doğrultusunda sanal gerçeklik ve masaüstü simülasyon ortamlarının güçlü ve sınırlı yönlerini karşılaştıracağım. Araştırma sonuçlarını bilimsel bir rapor hâline getirerek öğretmenlere ve eğitim teknolojileri alanında çalışan araştırmacılara yol göstermeyi hedefliyorum.
-
----
-
-## Projemden Beklediğim Sonuç
-
-Bu projenin sonunda iki farklı ortamda çalışan eğitsel oyun prototipi, otomatik veri kayıt sistemi ve karşılaştırmalı araştırma raporu ortaya çıkarmayı hedefliyorum.
-
-Araştırmamın, bilgisayar donanımı öğretiminde daha etkili ve erişilebilir dijital öğrenme ortamlarının geliştirilmesine katkı sağlamasını bekliyorum.
+"Mevcut HTML prototipime ek olarak Python ve Ursina ile çalışan bir masaüstü simülasyon prototipi oluşturdum. Python olay kayıt sistemiyle öğrenci kodunu, parça seçimlerini, montaj hatalarını ve görev sürelerini JSONL dosyasına yazıyorum. Bu verileri Python ile analiz edebileceğim. Araştırmanın tam uygulanması için 3B modellerin geliştirilmesi, testlerin uzman incelemesi ve Unity/Meta Quest 3 sürümüyle eşdeğerlik çalışması gerekiyor."
